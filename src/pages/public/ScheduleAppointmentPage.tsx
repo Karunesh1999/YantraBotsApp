@@ -2,6 +2,13 @@ import React, { useState } from 'react'
 import { CheckCircle2, CalendarCheck } from 'lucide-react'
 import { MobileShell } from '../../layouts/MobileShell'
 import { PublicHeader } from '../../components/navigation/PublicHeader'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../components/ui/select'
 import { ACADEMY_LOCATIONS, COURSE_PROGRAMS } from '../../services/academyData'
 
 export const ScheduleAppointmentPage: React.FC = () => {
@@ -101,35 +108,37 @@ export const ScheduleAppointmentPage: React.FC = () => {
               </label>
             </div>
 
-            <label className="flex flex-col gap-gutter-xs">
+            <div className="flex flex-col gap-gutter-xs">
               <span className="font-body text-label-md text-on-surface">Preferred Campus</span>
-              <select
-                value={campus}
-                onChange={(e) => setCampus(e.target.value)}
-                className="min-h-[44px] px-3 rounded-md bg-background border border-outline text-body-md"
-              >
-                {ACADEMY_LOCATIONS.map((loc) => (
-                  <option key={loc.id} value={loc.name}>
-                    {loc.name}
-                  </option>
-                ))}
-              </select>
-            </label>
+              <Select value={campus} onValueChange={setCampus}>
+                <SelectTrigger aria-label="Preferred Campus" className="bg-background">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {ACADEMY_LOCATIONS.map((loc) => (
+                    <SelectItem key={loc.id} value={loc.name}>
+                      {loc.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
-            <label className="flex flex-col gap-gutter-xs">
+            <div className="flex flex-col gap-gutter-xs">
               <span className="font-body text-label-md text-on-surface">Program of Interest</span>
-              <select
-                value={program}
-                onChange={(e) => setProgram(e.target.value)}
-                className="min-h-[44px] px-3 rounded-md bg-background border border-outline text-body-md"
-              >
-                {COURSE_PROGRAMS.map((c) => (
-                  <option key={c.id} value={c.title}>
-                    {c.title} ({c.ageRange})
-                  </option>
-                ))}
-              </select>
-            </label>
+              <Select value={program} onValueChange={setProgram}>
+                <SelectTrigger aria-label="Program of Interest" className="bg-background">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {COURSE_PROGRAMS.map((c) => (
+                    <SelectItem key={c.id} value={c.title}>
+                      {c.title} ({c.ageRange})
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
             <label className="flex flex-col gap-gutter-xs">
               <span className="font-body text-label-md text-on-surface">Preferred Date *</span>

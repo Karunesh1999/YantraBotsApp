@@ -17,6 +17,13 @@ import {
 } from 'lucide-react'
 import { MobileShell } from '../../layouts/MobileShell'
 import { ParentBottomNav } from '../../components/navigation/ParentBottomNav'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../components/ui/select'
 import { DEMO_STUDENTS } from '../../services/academyData'
 
 export const ParentDashboardPage: React.FC = () => {
@@ -51,18 +58,21 @@ export const ParentDashboardPage: React.FC = () => {
           <div className="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center font-headline text-label-md shrink-0">
             {activeStudent.initials}
           </div>
-          <select
-            aria-label="Select student"
-            value={selectedStudentId}
-            onChange={(e) => setSelectedStudentId(e.target.value)}
-            className="flex-1 bg-transparent border-0 p-0 font-body text-title-md text-on-surface focus:outline-none focus:ring-0"
-          >
-            {DEMO_STUDENTS.map((student) => (
-              <option key={student.id} value={student.id}>
-                {student.fullName} ({student.grade})
-              </option>
-            ))}
-          </select>
+          <Select value={selectedStudentId} onValueChange={setSelectedStudentId}>
+            <SelectTrigger
+              aria-label="Select student"
+              className="flex-1 min-h-0 border-0 bg-transparent px-0 py-0 shadow-none font-body text-title-md text-on-surface focus:ring-0"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {DEMO_STUDENTS.map((student) => (
+                <SelectItem key={student.id} value={student.id}>
+                  {student.fullName} ({student.grade})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       </header>
 

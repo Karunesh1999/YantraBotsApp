@@ -4,6 +4,13 @@ import { ArrowLeft, ScanLine, Search, X } from 'lucide-react'
 import { MobileShell } from '../../layouts/MobileShell'
 import { InstructorBottomNav } from '../../components/navigation/InstructorBottomNav'
 import { AppToast } from '../../components/common/AppToast'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../components/ui/select'
 import { useRole } from '../../context/RoleContext'
 import { INITIAL_ROSTER } from '../../services/academyData'
 import type { RosterStudent } from '../../types/academy'
@@ -77,15 +84,22 @@ export const InstructorAttendancePage: React.FC = () => {
       <main className="px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
         {/* Class Roster Dropdown + Scan QR Code CTA */}
         <section className="bg-surface rounded-xl p-gutter-md border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
-          <select
-            aria-label="Select active class"
-            value={activeClass}
-            onChange={(e) => setActiveClass(e.target.value)}
-            className="w-full min-h-[44px] px-3 rounded-lg bg-background border border-outline font-body text-title-md text-on-surface"
-          >
-            <option>Class Roster: FLL Challenge · Ashburn HQ (4:30 PM)</option>
-            <option>Class Roster: Explorer Robotics · Ashburn HQ (6:15 PM)</option>
-          </select>
+          <Select value={activeClass} onValueChange={setActiveClass}>
+            <SelectTrigger
+              aria-label="Select active class"
+              className="w-full rounded-lg bg-background font-body text-title-md text-on-surface"
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="Class Roster: FLL Challenge · Ashburn HQ (4:30 PM)">
+                Class Roster: FLL Challenge · Ashburn HQ (4:30 PM)
+              </SelectItem>
+              <SelectItem value="Class Roster: Explorer Robotics · Ashburn HQ (6:15 PM)">
+                Class Roster: Explorer Robotics · Ashburn HQ (6:15 PM)
+              </SelectItem>
+            </SelectContent>
+          </Select>
 
           <button
             type="button"

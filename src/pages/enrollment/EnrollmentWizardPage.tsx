@@ -3,6 +3,13 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, UserPlus, Hourglass } from 'lucide-react'
 import { MobileShell } from '../../layouts/MobileShell'
 import { AppToast } from '../../components/common/AppToast'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../components/ui/select'
 import { DEMO_STUDENTS } from '../../services/academyData'
 
 const STEP_TITLES = [
@@ -171,20 +178,25 @@ export const EnrollmentWizardPage: React.FC = () => {
                 Ages 8–11 · LEGO SPIKE Prime
               </span>
             </div>
-            <label className="flex flex-col gap-gutter-xs">
+            <div className="flex flex-col gap-gutter-xs">
               <span className="font-body text-label-md text-on-surface">Academy Location</span>
-              <select
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                className="w-full min-h-[44px] px-3 rounded-md bg-surface border border-outline text-body-md text-on-surface"
-              >
-                <option>Ashburn – HQ</option>
-                <option>Ashburn – Best Brains</option>
-                <option>Ashburn – Moorefield Station ES</option>
-                <option>Chantilly – Chinmaya Somnath</option>
-                <option>Online</option>
-              </select>
-            </label>
+              <Select value={location} onValueChange={setLocation}>
+                <SelectTrigger aria-label="Academy Location">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Ashburn – HQ">Ashburn – HQ</SelectItem>
+                  <SelectItem value="Ashburn – Best Brains">Ashburn – Best Brains</SelectItem>
+                  <SelectItem value="Ashburn – Moorefield Station ES">
+                    Ashburn – Moorefield Station ES
+                  </SelectItem>
+                  <SelectItem value="Chantilly – Chinmaya Somnath">
+                    Chantilly – Chinmaya Somnath
+                  </SelectItem>
+                  <SelectItem value="Online">Online</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </section>
         )}
 
@@ -232,20 +244,23 @@ export const EnrollmentWizardPage: React.FC = () => {
                   />
                 </label>
               </div>
-              <label className="flex flex-col gap-gutter-xs">
+              <div className="flex flex-col gap-gutter-xs">
                 <span className="font-body text-label-md text-on-surface">
                   Previous Robotics Experience
                 </span>
-                <select
-                  value={experience}
-                  onChange={(e) => setExperience(e.target.value)}
-                  className="min-h-[44px] px-3 rounded-md border border-outline text-body-md bg-surface"
-                >
-                  <option>1–2 Years (Discoverer Robotics)</option>
-                  <option>None / Beginner</option>
-                  <option>FLL Explore / Challenge</option>
-                </select>
-              </label>
+                <Select value={experience} onValueChange={setExperience}>
+                  <SelectTrigger aria-label="Previous Robotics Experience">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="1–2 Years (Discoverer Robotics)">
+                      1–2 Years (Discoverer Robotics)
+                    </SelectItem>
+                    <SelectItem value="None / Beginner">None / Beginner</SelectItem>
+                    <SelectItem value="FLL Explore / Challenge">FLL Explore / Challenge</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
               <label className="flex flex-col gap-gutter-xs">
                 <span className="font-body text-label-md text-on-surface">
                   Supporting Documents (Optional)
@@ -339,18 +354,25 @@ export const EnrollmentWizardPage: React.FC = () => {
               </div>
             </div>
 
-            <label className="flex flex-col gap-gutter-xs">
+            <div className="flex flex-col gap-gutter-xs">
               <span className="font-body text-label-md text-on-surface">Payment Method</span>
-              <select
-                value={paymentMethod}
-                onChange={(e) => setPaymentMethod(e.target.value)}
-                className="min-h-[44px] px-3 rounded-md border border-outline text-body-md bg-surface"
-              >
-                <option>Zelle (treasury@yantrabots-demo.org)</option>
-                <option>Venmo (@YantraRobotics-Demo)</option>
-                <option>Check (Payable at Ashburn – HQ)</option>
-              </select>
-            </label>
+              <Select value={paymentMethod} onValueChange={setPaymentMethod}>
+                <SelectTrigger aria-label="Payment Method">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Zelle (treasury@yantrabots-demo.org)">
+                    Zelle (treasury@yantrabots-demo.org)
+                  </SelectItem>
+                  <SelectItem value="Venmo (@YantraRobotics-Demo)">
+                    Venmo (@YantraRobotics-Demo)
+                  </SelectItem>
+                  <SelectItem value="Check (Payable at Ashburn – HQ)">
+                    Check (Payable at Ashburn – HQ)
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
 
             <div className="bg-warning-container text-on-warning-container p-gutter-sm rounded-md font-body text-body-sm">
               Important: A seat is not guaranteed until required payment is received and verified by
@@ -365,20 +387,21 @@ export const EnrollmentWizardPage: React.FC = () => {
               Referral &amp; Agreements
             </h2>
             <div className="bg-surface rounded-lg p-gutter-md border border-outline-variant flex flex-col gap-gutter-md">
-              <label className="flex flex-col gap-gutter-xs">
+              <div className="flex flex-col gap-gutter-xs">
                 <span className="font-body text-label-md text-on-surface">
                   How did you hear about us?
                 </span>
-                <select
-                  value={referral}
-                  onChange={(e) => setReferral(e.target.value)}
-                  className="min-h-[44px] px-3 rounded-md border border-outline text-body-md bg-surface"
-                >
-                  <option>Parent Referral</option>
-                  <option>School Flyer</option>
-                  <option>Online Search</option>
-                </select>
-              </label>
+                <Select value={referral} onValueChange={setReferral}>
+                  <SelectTrigger aria-label="How did you hear about us?">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Parent Referral">Parent Referral</SelectItem>
+                    <SelectItem value="School Flyer">School Flyer</SelectItem>
+                    <SelectItem value="Online Search">Online Search</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
               <label className="flex items-start gap-gutter-sm cursor-pointer">
                 <input

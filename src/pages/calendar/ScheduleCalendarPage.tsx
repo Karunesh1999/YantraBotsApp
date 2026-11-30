@@ -4,6 +4,13 @@ import { ArrowLeft, CalendarOff, X } from 'lucide-react'
 import { MobileShell } from '../../layouts/MobileShell'
 import { RoleBottomNav } from '../../components/navigation/RoleBottomNav'
 import { AppToast } from '../../components/common/AppToast'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../components/ui/select'
 import { useRole } from '../../context/RoleContext'
 import { SCHEDULE_SESSIONS } from '../../services/academyData'
 
@@ -20,6 +27,10 @@ const WEEK_DAYS = [
 export const ScheduleCalendarPage: React.FC = () => {
   const { homePath } = useRole()
   const [absenceOpen, setAbsenceOpen] = useState(false)
+  const [absenceStudent, setAbsenceStudent] = useState(
+    'Aarav · FLL Challenge (Nov 26, 4:30 PM)',
+  )
+  const [makeupSlot, setMakeupSlot] = useState('Tue Dec 2 · 5:00 PM (Ashburn – HQ)')
   const [studentFilter, setStudentFilter] = useState<'All' | 'Ashburn – HQ'>('All')
   const [toast, setToast] = useState<string | null>(null)
 
@@ -213,20 +224,38 @@ export const ScheduleCalendarPage: React.FC = () => {
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
             </div>
-            <label className="flex flex-col gap-gutter-xs">
+            <div className="flex flex-col gap-gutter-xs">
               <span className="font-body text-label-md">Select Student &amp; Class</span>
-              <select className="min-h-[44px] px-3 rounded-md border border-outline text-body-md bg-surface">
-                <option>Aarav · FLL Challenge (Nov 26, 4:30 PM)</option>
-                <option>Diya · Discoverer Robotics (Nov 28, 10:00 AM)</option>
-              </select>
-            </label>
-            <label className="flex flex-col gap-gutter-xs">
+              <Select value={absenceStudent} onValueChange={setAbsenceStudent}>
+                <SelectTrigger aria-label="Select Student and Class">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Aarav · FLL Challenge (Nov 26, 4:30 PM)">
+                    Aarav · FLL Challenge (Nov 26, 4:30 PM)
+                  </SelectItem>
+                  <SelectItem value="Diya · Discoverer Robotics (Nov 28, 10:00 AM)">
+                    Diya · Discoverer Robotics (Nov 28, 10:00 AM)
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="flex flex-col gap-gutter-xs">
               <span className="font-body text-label-md">Available System Makeup Slots</span>
-              <select className="min-h-[44px] px-3 rounded-md border border-outline text-body-md bg-surface">
-                <option>Tue Dec 2 · 5:00 PM (Ashburn – HQ)</option>
-                <option>Sun Dec 7 · 11:00 AM (Online)</option>
-              </select>
-            </label>
+              <Select value={makeupSlot} onValueChange={setMakeupSlot}>
+                <SelectTrigger aria-label="Available System Makeup Slots">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Tue Dec 2 · 5:00 PM (Ashburn – HQ)">
+                    Tue Dec 2 · 5:00 PM (Ashburn – HQ)
+                  </SelectItem>
+                  <SelectItem value="Sun Dec 7 · 11:00 AM (Online)">
+                    Sun Dec 7 · 11:00 AM (Online)
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
             <button
               type="button"
               onClick={() => {
