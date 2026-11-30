@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { RoleProvider } from './context/RoleContext'
 import { SplashScreen } from './components/common/SplashScreen'
-import { PublicHomePage } from './pages/public/PublicHomePage'
 import { AboutPage } from './pages/public/AboutPage'
 import { OpportunitiesPage } from './pages/public/OpportunitiesPage'
 import { PublicAchievementsPage } from './pages/public/PublicAchievementsPage'
@@ -37,8 +36,8 @@ function App() {
       {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
       <BrowserRouter>
         <Routes>
-          {/* Public Pre-Login Experience */}
-          <Route path="/" element={<PublicHomePage />} />
+          {/* Onboarding / Role Selection & Public Pages */}
+          <Route path="/" element={<OnboardingRoleSelectionPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/opportunities" element={<OpportunitiesPage />} />
           <Route path="/achievements" element={<PublicAchievementsPage />} />

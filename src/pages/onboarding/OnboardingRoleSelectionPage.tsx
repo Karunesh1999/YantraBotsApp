@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronRight, Mail, Lock, Eye, EyeOff } from 'lucide-react'
 import type { UserRole } from '../../types/academy'
@@ -53,6 +53,7 @@ const ROLE_CARDS: RoleCardConfig[] = [
 export const OnboardingRoleSelectionPage: React.FC = () => {
   const navigate = useNavigate()
   const { login } = useRole()
+  const loginCardRef = useRef<HTMLElement>(null)
   const [selectedRole, setSelectedRole] = useState<UserRole>('Parent')
   const [email, setEmail] = useState(ROLE_DEMO_CREDENTIALS.Parent.email)
   const [password, setPassword] = useState(ROLE_DEMO_CREDENTIALS.Parent.password)
@@ -67,6 +68,9 @@ export const OnboardingRoleSelectionPage: React.FC = () => {
     setEmail(ROLE_DEMO_CREDENTIALS[nextRole].email)
     setPassword(ROLE_DEMO_CREDENTIALS[nextRole].password)
     setAuthError(null)
+    window.requestAnimationFrame(() => {
+      loginCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
   }
 
   const handleLogin = (e: React.FormEvent) => {
@@ -116,32 +120,10 @@ export const OnboardingRoleSelectionPage: React.FC = () => {
             </span>
           </div>
         </div>
-        <Link
-          to="/"
-          className="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-sm hover:bg-surface-container-high"
-        >
-          Public Home
-        </Link>
+        <span className="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-sm">
+          v2.4 Mobile
+        </span>
       </header>
-
-      {/* Welcome Hero with Brand Logo */}
-      <section className="bg-surface rounded-xl p-gutter-md border border-outline-variant shadow-sm flex items-center gap-gutter-md">
-        <ResponsiveImage
-          webpSrc="/assets/images/logos/yantra-brand-logo.webp"
-          fallbackSrc="/assets/images/logos/yantra-brand-logo.png"
-          alt="Yantra Robotics Academy Logo"
-          className="w-20 h-20 rounded-lg object-contain p-1 shrink-0 bg-surface border border-outline-variant"
-          loading="eager"
-        />
-        <div className="flex flex-col gap-gutter-xs">
-          <h1 className="font-headline text-headline-md text-primary text-balance">
-            Welcome to Yantra Robotics Academy
-          </h1>
-          <p className="font-body text-body-sm text-on-surface-variant text-pretty">
-            Choose your portal role to access classes, attendance check-in, and robotics projects.
-          </p>
-        </div>
-      </section>
 
       {/* Role Selection Cards */}
       <main className="flex flex-col gap-gutter-md">
@@ -200,7 +182,10 @@ export const OnboardingRoleSelectionPage: React.FC = () => {
         })}
 
         {/* Inline Sign-In Card */}
-        <section className="bg-surface rounded-xl p-gutter-md border border-outline-variant shadow-sm flex flex-col gap-gutter-md">
+        <section
+          ref={loginCardRef}
+          className="scroll-mt-4 bg-surface rounded-xl p-gutter-md border border-outline-variant shadow-sm flex flex-col gap-gutter-md"
+        >
           <div className="flex items-center justify-between">
             <h2 className="font-headline text-headline-md text-primary">{selectedRole} Sign In</h2>
             {!isParent && (
